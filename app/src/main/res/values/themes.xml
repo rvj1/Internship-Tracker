@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.InternshipTracker" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FF6200EE</item>
+    </style>
+</resources>
