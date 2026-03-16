@@ -25,6 +25,13 @@ class InternshipViewModel(private val repository: InternshipRepository) : ViewMo
     private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
     val authState = _authState.asStateFlow()
 
+    private val _isDarkTheme = MutableStateFlow(false)
+    val isDarkTheme = _isDarkTheme.asStateFlow()
+
+    fun toggleTheme() {
+        _isDarkTheme.value = !_isDarkTheme.value
+    }
+
     fun signUp(username: String, password: String) {
         viewModelScope.launch {
             _authState.value = AuthState.Loading

@@ -5,7 +5,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -24,6 +26,7 @@ fun ApplicationDetailScreen(
 ) {
     val appWithCompany by viewModel.getApplicationById(applicationId).collectAsState(initial = null)
     val history by viewModel.getStatusHistory(applicationId).collectAsState(initial = emptyList())
+    val isDarkTheme by viewModel.isDarkTheme.collectAsState()
 
     val dateFormatter = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault())
 
@@ -37,6 +40,12 @@ fun ApplicationDetailScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { viewModel.toggleTheme() }) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = "Toggle Theme"
+                        )
+                    }
                     IconButton(onClick = {
                         appWithCompany?.let {
                             viewModel.deleteApplication(it.application)

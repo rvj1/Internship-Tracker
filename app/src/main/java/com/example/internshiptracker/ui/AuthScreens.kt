@@ -3,6 +3,9 @@ package com.example.internshiptracker.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,6 +23,7 @@ fun SignInScreen(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val authState by viewModel.authState.collectAsState()
+    val isDarkTheme by viewModel.isDarkTheme.collectAsState()
 
     LaunchedEffect(authState) {
         if (authState is AuthState.Authenticated) {
@@ -28,7 +32,19 @@ fun SignInScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Sign In") }) }
+        topBar = { 
+            TopAppBar(
+                title = { Text("Sign In") },
+                actions = {
+                    IconButton(onClick = { viewModel.toggleTheme() }) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = "Toggle Theme"
+                        )
+                    }
+                }
+            ) 
+        }
     ) { padding ->
         Column(
             modifier = Modifier
@@ -93,9 +109,22 @@ fun SignUpScreen(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val authState by viewModel.authState.collectAsState()
+    val isDarkTheme by viewModel.isDarkTheme.collectAsState()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Create Account") }) }
+        topBar = { 
+            TopAppBar(
+                title = { Text("Create Account") },
+                actions = {
+                    IconButton(onClick = { viewModel.toggleTheme() }) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = "Toggle Theme"
+                        )
+                    }
+                }
+            ) 
+        }
     ) { padding ->
         Column(
             modifier = Modifier

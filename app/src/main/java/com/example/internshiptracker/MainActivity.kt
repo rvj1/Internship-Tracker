@@ -27,9 +27,11 @@ class MainActivity : ComponentActivity() {
         val viewModelFactory = InternshipViewModelFactory(repository)
 
         setContent {
-            InternshipTrackerTheme {
+            val viewModel: InternshipViewModel = viewModel(factory = viewModelFactory)
+            val isDarkTheme by viewModel.isDarkTheme.collectAsState()
+
+            InternshipTrackerTheme(darkTheme = isDarkTheme) {
                 val navController = rememberNavController()
-                val viewModel: InternshipViewModel = viewModel(factory = viewModelFactory)
                 val currentUser by viewModel.currentUser.collectAsState()
 
                 Scaffold { innerPadding ->
