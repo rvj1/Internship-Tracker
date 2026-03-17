@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.internshiptracker.data.ApplicationWithCompany
 import java.text.SimpleDateFormat
 import java.util.*
@@ -59,42 +60,50 @@ fun ApplicationDetailScreen(
         }
     ) { padding ->
         appWithCompany?.let { data ->
-            Column(
+            LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
-                    .padding(16.dp)
+                    .padding(padding),
+                contentPadding = PaddingValues(16.dp)
             ) {
-                Text(text = data.company.companyName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                Text(text = data.company.role, style = MaterialTheme.typography.headlineSmall)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(text = "Location: ${data.company.location}")
-                Text(text = "Website: ${data.company.website}")
-                Text(text = "Current Status: ${data.application.status}", fontWeight = FontWeight.Bold)
+                item {
+                    Text(text = data.company.companyName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Text(text = data.company.role, style = MaterialTheme.typography.headlineSmall)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = "Location: ${data.company.location}")
+                    Text(text = "Website: ${data.company.website}")
+                    Text(text = "Current Status: ${data.application.status}", fontWeight = FontWeight.Bold)
 
-                Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                Text("Update Status:", style = MaterialTheme.typography.titleMedium)
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("Applied", "Interview", "Rejected", "Selected").forEach { status ->
-                        if (status != data.application.status) {
-                            Button(onClick = { viewModel.updateStatus(applicationId, status) }) {
-                                Text(status)
+                    Text("Update Status:", style = MaterialTheme.typography.titleMedium)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(), 
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf("Applied", "Interview", "Rejected", "Selected").forEach { status ->
+                            if (status != data.application.status) {
+                                Button(
+                                    onClick = { viewModel.updateStatus(applicationId, status) },
+                                    contentPadding = PaddingValues(horizontal = 12.dp)
+                                ) {
+                                    Text(status)
+                                }
                             }
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    Text("Status History", style = MaterialTheme.typography.titleLarge)
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Text("Status History", style = MaterialTheme.typography.titleLarge)
-                LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                    items(history) { record ->
-                        ListItem(
-                            headlineContent = { Text(record.status) },
-                            supportingContent = { Text(dateFormatter.format(Date(record.dateUpdated))) }
-                        )
-                    }
+                items(history) { record ->
+                    ListItem(
+                        headlineContent = { Text(record.status) },
+                        supportingContent = { Text(dateFormatter.format(Date(record.dateUpdated))) }
+                    )
                 }
             }
         } ?: Box(modifier = Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
