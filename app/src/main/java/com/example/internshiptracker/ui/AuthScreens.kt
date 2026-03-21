@@ -93,7 +93,10 @@ fun SignInScreen(
                 )
             }
 
-            TextButton(onClick = onNavigateToSignUp) {
+            TextButton(onClick = {
+                viewModel.clearAuthState()
+                onNavigateToSignUp()
+            }) {
                 Text("Don't have an account? Sign Up")
             }
         }
@@ -183,7 +186,10 @@ fun SignUpScreen(
                 else -> {}
             }
 
-            TextButton(onClick = onNavigateToSignIn) {
+            TextButton(onClick = {
+                viewModel.clearAuthState()
+                onNavigateToSignIn()
+            }) {
                 Text("Already have an account? Sign In")
             }
         }

@@ -31,11 +31,11 @@ interface InternshipDao {
     suspend fun deleteApplication(application: ApplicationEntity)
 
     @Transaction
-    @Query("SELECT * FROM companies INNER JOIN applications ON companies.companyId = applications.companyId")
+    @Query("SELECT * FROM applications")
     fun getAllApplicationsWithCompany(): Flow<List<ApplicationWithCompany>>
 
     @Transaction
-    @Query("SELECT * FROM companies INNER JOIN applications ON companies.companyId = applications.companyId WHERE applications.applicationId = :applicationId")
+    @Query("SELECT * FROM applications WHERE applicationId = :applicationId")
     fun getApplicationWithCompanyById(applicationId: Long): Flow<ApplicationWithCompany>
 
     @Query("SELECT * FROM status_history WHERE applicationId = :applicationId ORDER BY dateUpdated DESC")
@@ -61,10 +61,10 @@ interface InternshipDao {
 }
 
 data class ApplicationWithCompany(
-    @Embedded val company: CompanyEntity,
+    @Embedded val application: ApplicationEntity,
     @Relation(
         parentColumn = "companyId",
         entityColumn = "companyId"
     )
-    val application: ApplicationEntity
+    val company: CompanyEntity
 )
